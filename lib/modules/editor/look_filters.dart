@@ -1,0 +1,83 @@
+import 'package:flutter/widgets.dart';
+
+/// Preview approximations of the grades the encoder applies at export.
+///
+/// The exported file is graded by FFmpeg; these matrices exist so the preview
+/// does not lie about what you picked. They are close, not identical.
+ColorFilter? lookFilter(String look) => switch (look) {
+  'Film 400' => const ColorFilter.matrix([
+    1.02,
+    0.06,
+    0.00,
+    0,
+    -4,
+    0.02,
+    1.00,
+    0.04,
+    0,
+    -4,
+    0.02,
+    0.06,
+    0.96,
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+  ]),
+  'Punch' => const ColorFilter.matrix([
+    1.35,
+    -0.18,
+    -0.07,
+    0,
+    -12,
+    -0.12,
+    1.32,
+    -0.10,
+    0,
+    -12,
+    -0.10,
+    -0.16,
+    1.36,
+    0,
+    -12,
+    0,
+    0,
+    0,
+    1,
+    0,
+  ]),
+  'Mono' => const ColorFilter.matrix([
+    0.2126,
+    0.7152,
+    0.0722,
+    0,
+    0,
+    0.2126,
+    0.7152,
+    0.0722,
+    0,
+    0,
+    0.2126,
+    0.7152,
+    0.0722,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+  ]),
+  _ => null,
+};
+
+/// Aspect ratio for a canvas label.
+double aspectFor(String ratio) => switch (ratio) {
+  '1:1' => 1,
+  '4:5' => 4 / 5,
+  '16:9' => 16 / 9,
+  _ => 9 / 16,
+};
